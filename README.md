@@ -29,3 +29,74 @@ After a successful local install, record exact versions with `python -m pip free
 
 ## Current limitations
 No retrieval, LLM integration, application startup, or conversational test results are implemented yet. Do not tag `assignment-1` until the complete Phase I implementation and evidence are ready. Update README with run commands, architecture, inputs/outputs and limitations as each module is completed.
+
+
+## Local LLM Setup
+
+FinDoc Assistant uses Ollama with the Qwen2.5 3B model for local language model inference without paid API dependencies.
+
+### Prerequisites
+
+- Ollama installed and running.
+- Python 3.11 development environment.
+- Approximately 1.9 GB of storage for the model weights.
+
+### Download the model
+
+```bash
+ollama pull qwen2.5:3b
+ollama list
+```
+
+### Verify the Ollama server
+
+```bash
+curl http://127.0.0.1:11434/api/tags
+```
+
+### Verify Python integration
+
+```bash
+python -m scripts.check_model
+```
+
+### Execute model unit tests
+
+```bash
+python -m pytest tests/test_model.py -v
+```
+
+### Implementation
+
+The `src/model.py` module provides a configurable Ollama REST API client supporting:
+
+- System and user messages.
+- Configurable generation temperature.
+- Text and structured JSON responses.
+- Request timeout handling.
+- Connection and HTTP error handling.
+- Invalid and empty response detection.
+
+### Verified Results
+
+Testing environment: Apple Silicon Mac, 16 GB RAM, Python 3.11.18, Ollama 0.40.21.
+
+| Metric | Result |
+|---|---|
+| Model | Qwen2.5 3B |
+| Normal response average latency | 3.275 seconds |
+| Structured JSON average latency | 1.455 seconds |
+| Unit tests | 7/7 passed |
+| Unit test execution time | 0.03 seconds |
+| Paid API cost | None |
+
+### Execution Evidence
+
+- `evidence/logs/D3_02_model_setup.txt`
+- `evidence/logs/D3_02_model_unit_tests.txt`
+
+### Current Limitations
+
+The standalone language model is not yet connected to the financial document knowledge base. Structured JSON generation does not guarantee factual correctness. The recorded latency values are based on two preliminary executions and are not representative of a comprehensive benchmark. Unit tests simulate API failures using mocking rather than inducing actual server failures.
+
+Document grounding, retrieval, citation validation and conversation memory will be implemented in subsequent development stages.

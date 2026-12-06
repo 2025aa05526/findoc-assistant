@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/anaconda3/envs/findoc/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/naraharimanideep/Documents/Conv AI Assignment1/findoc-assistant
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_model.py::test_successful_response PASSED                     [ 14%]
+tests/test_model.py::test_structured_response PASSED                     [ 28%]
+tests/test_model.py::test_connection_error PASSED                        [ 42%]
+tests/test_model.py::test_timeout_error PASSED                           [ 57%]
+tests/test_model.py::test_http_error PASSED                              [ 71%]
+tests/test_model.py::test_invalid_response PASSED                        [ 85%]
+tests/test_model.py::test_empty_response PASSED                          [100%]
+
+============================== 7 passed in 0.03s ===============================
