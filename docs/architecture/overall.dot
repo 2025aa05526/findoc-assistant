@@ -1,0 +1,15 @@
+digraph FinDoc {
+ graph [rankdir=TB,bgcolor="white",pad=0.24,nodesep=0.32,ranksep=0.45,fontname="DejaVu Sans",label="FinDoc | Overall system architecture",labelloc=t,fontsize=19];
+ node [shape=box,style="rounded,filled",fillcolor="#F1F5F9",color="#64748B",fontname="DejaVu Sans",fontsize=11,margin="0.16,0.11"];
+ edge [color="#64748B",fontname="DejaVu Sans",fontsize=9,arrowsize=.7];
+ subgraph cluster_index { label="OFFLINE | build / refresh index"; color="#CBD5E1"; style=rounded;
+ docs [label="Authorized PDF / TXT\ndata/documents/",shape=folder]; extract [label="Extract page / section records"]; chunk [label="Page-aware token chunking"]; embed [label="MiniLM embeddings\nL6"]; store [label="FAISS index + metadata\nPersistent corpus revision",shape=cylinder,fillcolor="#DBEAFE"];
+ docs -> extract -> chunk -> embed -> store;
+ }
+ subgraph cluster_online {label="ONLINE | per conversation turn";color="#CBD5E1";style=rounded;
+ user [label="User / Streamlit"]; validate [label="Validate question + session\nL2"]; manager [label="Conversation manager\nL1–L3: goal, query, action"]; state [label="SQLite session state\nL5",shape=cylinder]; retrieval [label="Query embedding + semantic retrieval\nL6",fillcolor="#DBEAFE"]; rag [label="Evidence prompt + Ollama LLM\nL7–L8",fillcolor="#D1FAE5"]; output [label="JSON schema + source validation\nL2 / L7–L8"]; response [label="Answer / clarification / fallback\nDocument and page or section citations"];
+ user -> validate -> manager -> retrieval -> rag -> output -> response;
+ state -> manager [label="read",style=dashed]; output -> state [label="write turn",style=dashed,constraint=false]; manager -> response [label="invalid / ambiguous",style=dotted,constraint=false]; retrieval -> response [label="no evidence",style=dotted,constraint=false];
+ }
+ store -> retrieval [label="read vectors + metadata",color="#2563EB"];
+}

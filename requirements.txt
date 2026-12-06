@@ -1,0 +1,9 @@
+pymupdf
+sentence-transformers
+faiss-cpu
+numpy
+streamlit
+pydantic>=2,<3
+requests
+python-dotenv
+pytest
