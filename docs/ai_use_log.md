@@ -21,3 +21,19 @@ Each member must complete their own AI-use declaration; do not claim unperformed
 - **Verification:** Two successful integration executions and seven passing automated unit tests.
 - **Limitations identified:** Potential inaccuracies in standalone LLM responses, limited performance benchmarking and the absence of document grounding at this stage.
 - **Evidence:** Actual terminal outputs stored in `evidence/logs/`.
+
+## AI Assistance Entry — D3.3 Shared Data Contracts
+
+- **Date:** 06 December 2026
+- **AI tool:** ChatGPT
+- **Purpose:** Pydantic schema implementation, validation rules, automated testing and documentation assistance.
+- **Affected files:**
+  - `src/schemas.py`
+  - `tests/test_schemas.py`
+  - `README.md`
+- **AI contribution:** Suggested schema implementations based on the existing D2 interface contracts, validation rules, positive and negative test cases, and documentation.
+- **Human contribution:** Integrated the implementation, executed schema verification commands, generated the JSON schema, performed automated tests and collected execution evidence.
+- **Design refinement:** Made source_ids a mandatory field in the ModelAnswer schema to enforce explicit structured responses.
+- **Verification:** All 42 schema tests passed in two executions.
+- **Limitations:** Structural validation does not establish factual accuracy, citation entailment or persistent session isolation.
+- **Evidence:** `evidence/logs/D3_03_schema_unit_tests.txt`.

@@ -100,3 +100,61 @@ Testing environment: Apple Silicon Mac, 16 GB RAM, Python 3.11.18, Ollama 0.40.2
 The standalone language model is not yet connected to the financial document knowledge base. Structured JSON generation does not guarantee factual correctness. The recorded latency values are based on two preliminary executions and are not representative of a comprehensive benchmark. Unit tests simulate API failures using mocking rather than inducing actual server failures.
 
 Document grounding, retrieval, citation validation and conversation memory will be implemented in subsequent development stages.
+
+## Shared Data Contracts and Schema Validation
+
+FinDoc Assistant uses Pydantic to define and validate shared data structures across its application components.
+
+The `src/schemas.py` module implements:
+
+| Schema | Responsibility |
+|---|---|
+| SourceLocator | PDF page and TXT section/line provenance |
+| PageRecord | Extracted document content |
+| Chunk | Document passages with stable identifiers |
+| Evidence | Retrieved passages and similarity scores |
+| IndexManifest | Vector index configuration and metadata |
+| ActiveContext | Active conversational context |
+| ConversationMessage | Individual conversation messages |
+| SessionState | Session context and conversation history |
+| ModelAnswer | Structured LLM response |
+| Citation | Document source references |
+| FinalResponse | Validated application output |
+| RankedEvidence | Retrieved chunk identifiers and scores |
+| LatencyMetrics | Component execution timings |
+| TurnTrace | Conversation execution trace |
+
+### Validation Rules
+
+- PDF page numbers must be positive.
+- TXT documents must contain valid section or line references.
+- Document text must not be empty.
+- Chunk token counts must be positive.
+- Cosine similarity scores must be finite and between -1 and 1.
+- Chunk overlap must be smaller than chunk size.
+- LLM responses must contain status, answer and source IDs.
+- Answered responses must contain source IDs or resolved citations.
+- Duplicate citations and unexpected fields are rejected.
+- Execution latency cannot be negative.
+- Unexecuted stages retain null latency values.
+
+### Testing
+
+```bash
+python -m pytest tests/test_schemas.py -v
+```
+
+Verified results:
+
+- Total schema tests: 42
+- Passed: 42
+- Failed: 0
+- Latest execution time: 0.04 seconds
+
+### Execution Evidence
+
+`evidence/logs/D3_03_schema_unit_tests.txt`
+
+### Limitations
+
+Schema validation ensures structural correctness but does not guarantee factual accuracy or citation grounding. Validation against actual retrieved evidence will be implemented in the RAG component. Session schemas support independent state objects, but persistent session isolation requires separate integration testing.
