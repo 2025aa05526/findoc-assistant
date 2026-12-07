@@ -158,3 +158,79 @@ Verified results:
 ### Limitations
 
 Schema validation ensures structural correctness but does not guarantee factual accuracy or citation grounding. Validation against actual retrieved evidence will be implemented in the RAG component. Session schemas support independent state objects, but persistent session isolation requires separate integration testing.
+
+## Financial Document Ingestion
+
+The `src/ingestion.py` module implements manifest-driven ingestion of authorized PDF and TXT financial documents.
+
+### Supported Features
+
+- CSV-based dataset manifest validation.
+- PDF text extraction using PyMuPDF.
+- Preservation of original PDF page numbers.
+- TXT section-based extraction.
+- Preservation of original TXT line ranges.
+- Retention of introductory text containing financial reporting units.
+- Pydantic validation of extracted document records.
+- Controlled handling of missing, corrupt, unsupported and empty documents.
+- Duplicate document ID and filename detection.
+
+### Execute Document Ingestion
+
+```bash
+python -m scripts.check_ingestion
+```
+
+### Verified Ingestion Results
+
+| Metric | Result |
+|---|---|
+| Documents processed | 5 |
+| Total extracted records | 12 |
+| PDF page records | 8 |
+| TXT records | 4 |
+| Extracted characters | 6,887 |
+| Observed extraction latency | 28.1 ms |
+| Financial content verification | Passed |
+| Source provenance verification | Passed |
+
+The extracted records contain the financial information required for all six planned conversational use cases. This verifies source information availability, not end-to-end conversational accuracy.
+
+### Automated Testing
+
+```bash
+python -m pytest tests/test_ingestion.py -v
+```
+
+Execute the complete regression suite:
+
+```bash
+python -m pytest tests/ -v
+```
+
+### Verified Test Results
+
+| Component | Passed tests |
+|---|---:|
+| Local LLM client | 7 |
+| Pydantic schemas | 42 |
+| Document ingestion | 18 |
+| Total | 67 |
+
+Regression test execution time: 0.15 seconds.
+
+All tests passed. Five non-blocking SWIG-related deprecation warnings were observed during the regression test execution.
+
+### Execution Evidence
+
+- `evidence/logs/D3_04_document_ingestion.txt`
+- `evidence/logs/D3_04_ingestion_unit_tests.txt`
+- `evidence/logs/D3_04_regression_tests.txt`
+
+### Current Limitations
+
+The ingestion module supports text-based PDFs and UTF-8 TXT documents. Scanned PDFs requiring OCR, complex table reconstruction and image extraction are outside the current scope.
+
+Repeated PDF headers, footers and unnecessary whitespace remain in the extracted records and will be addressed during document preprocessing and chunking.
+
+Extraction performance was measured on a small synthetic corpus and does not represent a large-scale performance benchmark.

@@ -37,3 +37,20 @@ Each member must complete their own AI-use declaration; do not claim unperformed
 - **Verification:** All 42 schema tests passed in two executions.
 - **Limitations:** Structural validation does not establish factual accuracy, citation entailment or persistent session isolation.
 - **Evidence:** `evidence/logs/D3_03_schema_unit_tests.txt`.
+
+## AI Assistance Entry — D3.4 Document Ingestion
+
+- **Date:** 07 December 2026
+- **AI tool:** ChatGPT
+- **Purpose:** Document ingestion implementation, manifest validation, provenance preservation, automated testing and documentation assistance.
+- **Affected files:**
+  - `src/ingestion.py`
+  - `scripts/check_ingestion.py`
+  - `tests/test_ingestion.py`
+  - `README.md`
+- **AI contribution:** Suggested manifest-driven PDF and TXT extraction, section detection, source metadata preservation, exception handling and positive and negative test cases.
+- **Human contribution:** Integrated the implementation, executed ingestion against the five financial documents, inspected the extracted content, executed automated tests and collected runtime evidence.
+- **Design refinement:** Retained TXT preamble information and improved handling of missing CSV field values.
+- **Verification:** Five documents successfully processed into 12 records. All 18 ingestion tests and all 67 cumulative regression tests passed.
+- **Observed limitations:** Repeated PDF headers and footers, no OCR support and non-blocking SWIG-related deprecation warnings.
+- **Evidence:** Document ingestion and regression testing logs stored in `evidence/logs/`.
