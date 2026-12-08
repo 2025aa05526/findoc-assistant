@@ -20,7 +20,7 @@ import argparse
 # Make sure src/ is on the path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from src.ingestion    import run_ingestion          # already implemented by team
+from src.ingestion import extract_documents          # already implemented by team
 from src.retrieval    import build_index            # retrieval.py
 from src.conversation import ConversationManager    # conversation.py
 
@@ -50,7 +50,7 @@ def setup_index(force_rebuild=False):
         return
 
     print("Running document ingestion …")
-    page_records = run_ingestion()
+    page_records = extract_documents(".")
     print(f"Ingested {len(page_records)} document records.\n")
 
     print("Building vector index (this takes ~1-2 minutes) …")

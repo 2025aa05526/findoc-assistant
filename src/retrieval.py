@@ -87,9 +87,9 @@ def build_index(page_records):
     all_chunks = []
 
     for record in page_records:
-        doc_id = record.get("doc_id") or record.get("document_id", "unknown")
-        text   = record.get("text", "")
-        source = record.get("source", doc_id)
+        doc_id = getattr(record, "document_id", None) or getattr(record, "doc_id", "unknown")
+        text = getattr(record, "text", "")
+        source = getattr(record, "source", None) or doc_id
 
         if not text.strip():
             continue
@@ -154,8 +154,8 @@ def search(query, top_k=TOP_K):
 # ── Quick test ─────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     # To test: first build the index, then search
-    # from src.ingestion import run_ingestion
-    # records = run_ingestion()
+    # from src.ingestion import extract_documents
+    # records = extract_documents()
     # build_index(records)
 
     results = search("What was the revenue from operations in FY2025?")

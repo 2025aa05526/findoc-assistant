@@ -74,7 +74,7 @@ def generate_answer(question, evidence_chunks):
 
     # Call the LLM via model.py
     client = OllamaClient()
-    raw_answer = client.chat(system_message=system_msg, user_message=user_msg)
+    raw_answer = client.chat(messages=[{"role": "system", "content": system_msg}, {"role": "user", "content": user_msg}])
 
     # Collect unique sources from the evidence chunks
     sources = list(dict.fromkeys(c["source"] for c in evidence_chunks))
