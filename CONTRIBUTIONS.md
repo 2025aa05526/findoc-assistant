@@ -1,10 +1,10 @@
-# Team ownership plan (proposed; fill with actual details)
+# Team ownership plan
 
 Group ID: TBD. Coordinator: TBD. Confirm all four registration numbers and P15 calculation.
 
 | Member | Name / registration | Proposed technical owner | Test/experiment | Cross-review | Actual commit / challenge / video |
 |---|---|---|---|---|---|
-| 1 | TBD | PDF/TXT extraction, chunking and metadata | Extraction and chunking tests | Member 2 | TBD |
+| 1 | Raghavendra V(2025aa05526) | PDF/TXT extraction, chunking and metadata | Extraction and chunking tests | Member 2 | committed |
 | 2 | TBD | Embeddings, index and semantic retrieval | Retrieval experiments | Member 3 | TBD |
 | 3 | TBD | Grounded generation, schema and citation validation | Generation tests | Member 4 | TBD |
 | 4 | TBD | Conversation manager, state and UI integration | Multi-turn and negative tests | Member 1 | TBD |
